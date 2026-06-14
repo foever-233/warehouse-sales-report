@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>2017-2020年仓库与零售渠道销售分析报告</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Arial', 'Microsoft YaHei', sans-serif; background: #f5f6fa; color: #333; }
+.cover { background: linear-gradient(135deg, #1a237e 0%, #283593 50%, #3949ab 100%); color: white; padding: 80px 60px; text-align: center; }
+.cover h1 { font-size: 2.2em; font-weight: 700; letter-spacing: 2px; margin-bottom: 16px; }
+.cover .subtitle { font-size: 1.05em; opacity: 0.85; margin-bottom: 40px; }
+.cover .meta { display: flex; justify-content: center; gap: 48px; font-size: 0.9em; opacity: 0.75; }
+.nav { background: white; border-bottom: 1px solid #e0e0e0; padding: 0 60px; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+.nav ul { display: flex; list-style: none; flex-wrap: wrap; }
+.nav ul li a { display: block; padding: 18px 16px; text-decoration: none; color: #555; font-size: 0.88em; font-weight: 500; border-bottom: 3px solid transparent; transition: all 0.2s; }
+.nav ul li a:hover { color: #3949ab; border-bottom-color: #3949ab; }
+.container { max-width: 1200px; margin: 0 auto; padding: 40px; }
+.section { margin-bottom: 64px; }
+.section-title { font-size: 1.4em; font-weight: 700; color: #1a237e; border-left: 4px solid #3949ab; padding-left: 16px; margin-bottom: 28px; }
+.sub-title { font-size: 1.05em; font-weight: 600; color: #283593; margin: 24px 0 12px 0; }
+p { line-height: 1.9; color: #444; margin-bottom: 14px; font-size: 0.95em; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 32px; }
+.kpi-card { background: white; border-radius: 10px; padding: 24px 20px; text-align: center; box-shadow: 0 2px 12px rgba(0,0,0,0.06); border-top: 3px solid #3949ab; }
+.kpi-number { font-size: 2em; font-weight: 700; color: #3949ab; margin-bottom: 6px; }
+.kpi-label { font-size: 0.82em; color: #888; }
+.summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 28px; }
+.summary-card { background: white; border-radius: 10px; padding: 24px; border-left: 4px solid #3949ab; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.summary-card .card-title { font-size: 0.82em; color: #888; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; font-weight: 600; }
+.summary-card .card-content { font-size: 0.93em; color: #333; line-height: 1.8; }
+.chart-box { background: white; border-radius: 12px; padding: 20px; margin-bottom: 28px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.chart-box iframe { width: 100%; height: 480px; border: none; border-radius: 8px; }
+.chart-caption { font-size: 0.85em; color: #888; text-align: center; margin-top: 10px; font-style: italic; }
+.chart-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 28px; }
+.chart-grid .chart-box iframe { height: 400px; }
+.insight-box { background: #e8eaf6; border-radius: 10px; padding: 20px 24px; margin: 16px 0 24px 0; border-left: 4px solid #3949ab; }
+.insight-box p { color: #1a237e; margin-bottom: 0; font-size: 0.92em; }
+.rec-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.rec-card { background: white; border-radius: 10px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.rec-card .rec-title { font-size: 0.95em; font-weight: 600; color: #1a237e; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+.rec-num { background: #3949ab; color: white; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.8em; font-weight: 700; flex-shrink: 0; }
+.rec-card p { font-size: 0.9em; color: #555; margin-bottom: 0; }
+.dmaic-table { width: 100%; border-collapse: collapse; margin: 16px 0; border-radius: 8px; overflow: hidden; }
+.dmaic-table th { background: #3949ab; color: white; padding: 14px 18px; text-align: left; font-size: 0.9em; }
+.dmaic-table td { padding: 14px 18px; border-bottom: 1px solid #eee; font-size: 0.88em; color: #444; vertical-align: top; line-height: 1.8; }
+.dmaic-table tr:nth-child(even) td { background: #f8f9ff; }
+.conclusion-list { list-style: none; padding: 0; background: white; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden; }
+.conclusion-list li { display: flex; gap: 18px; align-items: flex-start; padding: 20px 24px; border-bottom: 1px solid #f0f0f0; }
+.conclusion-list li:last-child { border-bottom: none; }
+.conclusion-num { background: #1a237e; color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.85em; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+.conclusion-text { font-size: 0.93em; color: #444; line-height: 1.9; }
+.tag { display: inline-block; background: #e8eaf6; color: #3949ab; border-radius: 4px; padding: 3px 10px; font-size: 0.82em; margin: 3px; font-weight: 500; }
+.footer { background: #1a237e; color: rgba(255,255,255,0.7); text-align: center; padding: 36px; font-size: 0.85em; margin-top: 60px; }
+.footer p + p { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <h1>2017-2020年仓库与零售渠道销售分析报告</h1>
+  <div class="subtitle">Sales Channel Analysis Report · Maryland Alcohol Control Bureau</div>
+  <div class="meta">
+    <span>📅 数据周期：2017 — 2020</span>
+    <span>📊 数据量：307,645 条记录</span>
+    <span>🔍 分析维度：渠道 / 品类 / 时间 / 异常</span>
+  </div>
+</div>
+
+<nav class="nav">
+  <ul>
+    <li><a href="#summary">执行摘要</a></li>
+    <li><a href="#data">数据说明</a></li>
+    <li><a href="#performance">销售表现</a></li>
+    <li><a href="#channel">渠道分析</a></li>
+    <li><a href="#category">品类分析</a></li>
+    <li><a href="#anomaly">异常分析</a></li>
+    <li><a href="#recommendation">改善建议</a></li>
+    <li><a href="#conclusion">结论</a></li>
+  </ul>
+</nav>
+
+<div class="container">
+
+  <div class="section" id="summary">
+    <div class="section-title">一、执行摘要</div>
+    <div class="kpi-grid">
+      <div class="kpi-card"><div class="kpi-number">307,645</div><div class="kpi-label">销售记录总条数</div></div>
+      <div class="kpi-card"><div class="kpi-number">70%</div><div class="kpi-label">BEER品类销售占比</div></div>
+      <div class="kpi-card"><div class="kpi-number">75-80%</div><div class="kpi-label">仓库渠道销售占比</div></div>
+      <div class="kpi-card"><div class="kpi-number">2019</div><div class="kpi-label">销售表现最佳年份</div></div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="card-title">核心发现</div><div class="card-content">2019年为销售峰值年份；业务呈明显淡旺季规律，旺季集中在1-3月及7-9月；仓库渠道占绝对主导，BEER品类占总销售额70%。</div></div>
+      <div class="summary-card"><div class="card-title">异常识别</div><div class="card-content">DUNNAGE品类退货率100%，经根因分析确认为数据录入问题而非真实业务异常；REF品类同样存在数据分类不规范问题。</div></div>
+      <div class="summary-card"><div class="card-title">主要风险</div><div class="card-content">渠道过度集中于仓库单一渠道，抗风险能力偏弱；品类高度依赖BEER，市场风险集中；数据录入规范缺失影响分析准确性。</div></div>
+      <div class="summary-card"><div class="card-title">核心建议</div><div class="card-content">有计划地培育零售渠道至25%占比；结合淡旺季规律优化库存配置；完善数据录入规范，建立月度数据质量审核机制。</div></div>
+    </div>
+  </div>
+
+  <div class="section" id="data">
+    <div class="section-title">二、背景与数据说明</div>
+    <div class="sub-title">2.1 数据来源</div>
+    <p>本报告所用数据来源于美国马里兰州酒类管制局公开数据集，记录了该地区仓库与零售渠道的酒类及相关产品销售情况，时间跨度为2017年至2020年。</p>
+    <div class="sub-title">2.2 数据基本情况</div>
+    <p>数据集共包含307,645条销售记录，涵盖9个原始字段，包括年份、月份、供应商、产品编码、产品描述、产品类型、零售销售额、零售调拨额及仓库销售额。产品类型涵盖BEER、WINE、LIQUOR、KEGS、NON-ALCOHOL、DUNNAGE等8个品类，供应商共计数百家。</p>
+    <div class="sub-title">2.3 数据质量说明</div>
+    <p>原始数据存在少量缺失值：<span class="tag">SUPPLIER 缺失 167 条</span><span class="tag">ITEM TYPE 缺失 1 条</span><span class="tag">RETAIL SALES 缺失 3 条</span></p>
+    <p>处理方式：SUPPLIER缺失值填充为UNKNOWN，ITEM TYPE填充为OTHER，RETAIL SALES填充为0。数据中存在负值记录，经核查为退货冲销所致，予以保留并单独标记。值得注意的是，<strong>2018年数据仅涵盖1至2月份</strong>，全年数据不完整，相关年度对比结论需审慎解读。</p>
+  </div>
+
+  <div class="section" id="performance">
+    <div class="section-title">三、销售总体表现</div>
+    <div class="sub-title">3.1 年度销售表现</div>
+    <p>2017年至2020年间，整体销售呈现先升后降的趋势。2019年为销售表现最佳年份，零售与仓库渠道总销售额达到全周期峰值。2020年受外部环境影响，销售额出现明显回落，是四年中真实业务表现最弱的年份。2018年数据仅涵盖1至2月份，不纳入年度横向比较。</p>
+    <div class="chart-box">
+      <iframe src="fig3.html"></iframe>
+      <div class="chart-caption">图3：零售与仓库渠道年度销售额对比（2018年数据不完整，仅供参考）</div>
+    </div>
+    <div class="sub-title">3.2 月度销售规律</div>
+    <p>月度销售呈现明显的淡旺季分化特征。旺季集中在1至3月及7至9月，销售额显著高于其他月份，其中7月为全年峰值。淡季主要集中在4至5月及12月。这一规律在多个年份中重复出现，可作为库存备货和资源调配的参考依据。</p>
+    <div class="chart-box">
+      <iframe src="fig4.html"></iframe>
+      <div class="chart-caption">图4：月度销售趋势图（零售 / 仓库 / 总销售额三条线对比）</div>
+    </div>
+    <div class="sub-title">3.3 销售过程稳定性</div>
+    <p>基于环比增长率的控制图分析显示，月度销售波动整体处于统计控制状态，所有数据点均未超出上下控制限（UCL≈+38%，LCL≈-38%），未出现趋势性异常信号。波动主要来源于季节性规律，属于可预期的正常波动。</p>
+    <div class="insight-box"><p>⚠️ 注意：控制限范围较宽（约±38%），反映该业务本身波动幅度较大。建议后续结合季节性分解进行更精细的过程能力分析，控制图在含有强季节性的销售数据上适用性有限。</p></div>
+    <div class="chart-box">
+      <iframe src="fig5.html"></iframe>
+      <div class="chart-caption">图5：月度环比增长率控制图（含UCL / 均值 / LCL三条控制线）</div>
+    </div>
+  </div>
+
+  <div class="section" id="channel">
+    <div class="section-title">四、渠道结构分析</div>
+    <div class="sub-title">4.1 渠道占比现状</div>
+    <p>仓库渠道为公司销售绝对主力，销售额长期占总销售额的75%-80%，零售渠道作为补充，占比维持在20%-25%左右。这一结构与酒类批发分销的行业特性相符，仓库直接出货模式效率高、单笔订单量大，具有合理性。</p>
+    <div class="sub-title">4.2 渠道集中风险</div>
+    <p>高度依赖仓库单一渠道存在三方面风险：其一，渠道集中度高，抗风险能力弱，一旦核心客户流失或物流中断，整体销售将受到严重冲击；其二，零售渠道占比偏低，终端市场覆盖能力和品牌议价能力相对有限；其三，零售渠道通常利润率高于批发渠道，现有结构在一定程度上制约了整体盈利空间的提升。</p>
+    <div class="sub-title">4.3 渠道协同分析</div>
+    <p>两个渠道的月度销售趋势高度一致，反映渠道间协同运作良好，未出现内部竞争现象。然而趋势完全同步也意味着两个渠道受相同外部因素驱动，缺乏互补效应，整体抗风险能力偏弱。建议有意识地培育零售渠道，逐步将零售占比提升至25%左右。</p>
+  </div>
+
+  <div class="section" id="category">
+    <div class="section-title">五、品类分析</div>
+    <div class="chart-grid">
+      <div class="chart-box">
+        <iframe src="fig1.html"></iframe>
+        <div class="chart-caption">图1：各产品品类总销售额（负值为净亏损品类）</div>
+      </div>
+      <div class="chart-box">
+        <iframe src="fig2.html"></iframe>
+        <div class="chart-caption">图2：产品销售额占比（悬停查看详情）</div>
+      </div>
+    </div>
+    <div class="sub-title">5.1 品类结构总览</div>
+    <p>公司产品结构高度集中，BEER以70%的销售额占比占据绝对主导地位，WINE以19%位居第二，LIQUOR占9%，三者合计约占总销售额的98%。其余品类合计占比不足2%。</p>
+    <div class="sub-title">5.2 核心品类与消费文化分析</div>
+    <p>BEER的高占比具有深层的文化与经济背景。马里兰州位于美国东海岸，历史上受天主教文化影响较深，整体消费风格趋于保守，对高烈度酒的接受度相对有限。此外，啤酒价格亲民，消费门槛低，在中等收入群体中渗透率极高，符合马里兰州以中产阶级为主的人口结构。</p>
+    <p>WINE销售额是LIQUOR的两倍以上，进一步印证了当地消费者对中低烈度酒的整体偏好。葡萄酒在美国东海岸有较强的社交属性，常见于家庭聚餐和商务场合，消费场景丰富，需求相对稳定。</p>
+    <div class="sub-title">5.3 小品类策略建议</div>
+    <p>KEGS、NON-ALCOHOL、STR_SUPPLIES等小品类销售额极低，对整体营收贡献有限。建议维持少量库存以满足多样化需求，但不建议追加经营资源投入。若公司面临经营压力需要收缩业务，这部分品类可作为优先退出的选项。</p>
+  </div>
+
+  <div class="section" id="anomaly">
+    <div class="section-title">六、异常识别与根因分析</div>
+    <div class="chart-box">
+      <iframe src="fig6.html"></iframe>
+      <div class="chart-caption">图6：各品类退货率对比（DUNNAGE与REF显著异常）</div>
+    </div>
+    <div class="sub-title">6.1 退货异常概览</div>
+    <p>通过对各品类退货率的系统分析，识别出两类显著异常：DUNNAGE品类退货率达100%，REF品类退货率约37.8%，均显著高于其他品类的正常退货率水平（0.1%-1.5%）。</p>
+    <div class="sub-title">6.2 DUNNAGE品类深度分析（DMAIC框架）</div>
+    <table class="dmaic-table">
+      <tr><th width="14%">阶段</th><th>内容</th></tr>
+      <tr><td><strong>D 定义</strong></td><td>DUNNAGE品类95件记录全部显示为退货，退货率100%，总销售额为-121,454，是所有品类中唯一呈现负销售额的品类。若不加识别，将导致退货率分析结果失真，影响管理层决策判断。</td></tr>
+      <tr><td><strong>M 测量</strong></td><td>DUNNAGE实为物流运输填充材料（衬垫/填充物），非酒类消费产品。95件记录全部退货，财务上产生净亏损121,454。</td></tr>
+      <tr><td><strong>A 分析</strong></td><td>经5Why根因追溯：DUNNAGE作为运输保护耗材随货配送，使用后由客户归还，属于正常回收行为。现有系统未设立耗材回收专项类别，操作人员将回收记录归入退货科目。根本原因：数据录入规范缺失。</td></tr>
+      <tr><td><strong>I 改善</strong></td><td>①在系统中新增"耗材回收"类别，将DUNNAGE回收记录从退货中剥离；②将相关成本计入物流运营成本科目，还原真实销售数据；③建立耗材使用台账，追踪实际损耗率。</td></tr>
+      <tr><td><strong>C 控制</strong></td><td>建立月度数据质量审核机制，对退货率异常品类进行人工复核；结合控制图持续监控，防止问题反弹。</td></tr>
+    </table>
+    <div class="sub-title">6.3 REF品类说明</div>
+    <p>REF品类退货率约37.8%，总销售额同样为负值。推测REF为退货冲销或内部调拨的专项记录类别，建议企业进一步核查该品类的业务定义，确认是否存在类似DUNNAGE的数据录入问题。</p>
+    <div class="sub-title">6.4 控制图分析说明</div>
+    <p>本报告采用控制图对月度销售环比增长率进行过程稳定性分析，结果显示整体过程处于统计受控状态。需要指出的是，销售数据受季节性因素影响较大，控制限范围较宽，建议后续结合季节性分解进行更精细的分析。</p>
+  </div>
+
+  <div class="section" id="recommendation">
+    <div class="section-title">七、改善建议</div>
+    <div class="rec-grid">
+      <div class="rec-card"><div class="rec-title"><span class="rec-num">1</span>数据管理层面</div><p>建立数据录入规范，区分退货、耗材回收、内部调拨等不同业务类型，确保数据准确反映真实业务状况。建立月度数据质量审核机制，对异常数据及时识别和修正。</p></div>
+      <div class="rec-card"><div class="rec-title"><span class="rec-num">2</span>渠道策略层面</div><p>在维持仓库渠道主导地位的前提下，有计划地培育零售渠道，建议将零售占比逐步提升至25%左右，降低渠道集中风险，同时提升终端市场覆盖能力和品牌议价能力。</p></div>
+      <div class="rec-card"><div class="rec-title"><span class="rec-num">3</span>库存与供应链层面</div><p>结合淡旺季规律提前做好库存备货计划，旺季（1-3月、7-9月）提前增加BEER和WINE的库存储备，淡季（4-5月、12月）适当收缩库存规模，降低库存持有成本。</p></div>
+      <div class="rec-card"><div class="rec-title"><span class="rec-num">4</span>品类资源配置层面</div><p>集中资源支持BEER和WINE两个核心品类，保障供应链稳定性。小品类维持基本库存满足多样化需求，不追加额外投入。如遇经营压力，优先考虑退出KEGS、NON-ALCOHOL等边缘品类。</p></div>
+    </div>
+  </div>
+
+  <div class="section" id="conclusion">
+    <div class="section-title">八、结论</div>
+    <p>本报告基于2017-2020年仓库与零售渠道销售数据，从总体表现、渠道结构、品类分析、异常识别四个维度进行了系统分析，主要结论如下：</p>
+    <ul class="conclusion-list">
+      <li><div class="conclusion-num">1</div><div class="conclusion-text">2019年为销售表现最佳年份，业务整体呈现明显淡旺季规律，旺季集中在1-3月及7-9月，可作为库存和资源调配的参考依据。</div></li>
+      <li><div class="conclusion-num">2</div><div class="conclusion-text">仓库渠道占销售额75%-80%，是业务绝对主力，但渠道过度集中存在抗风险能力弱的隐患，建议有计划地培育零售渠道。</div></li>
+      <li><div class="conclusion-num">3</div><div class="conclusion-text">BEER占总销售额70%，品类结构高度集中，符合当地消费文化，建议关注WINE品类的发展潜力，适度优化品类结构。</div></li>
+      <li><div class="conclusion-num">4</div><div class="conclusion-text">DUNNAGE品类退货率100%经根因分析确认为数据录入问题而非真实业务异常，建议完善数据管理规范，确保分析结论的准确性。</div></li>
+    </ul>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>2017-2020年仓库与零售渠道销售分析报告 · 数据来源：美国马里兰州酒类管制局</p>
+  <p>本报告基于公开数据集，分析结论仅供参考</p>
+</div>
+
+</body>
+</html>
